@@ -1,0 +1,233 @@
+# ============================================================
+# FÁJL- ÉS KÖNYVTÁRKEZELÉS
+# ============================================================
+alias ls-ti='ls -la'
+alias recd='cd ..'
+alias cd..='cd ..'
+alias csidir='mkdir'
+alias huss='rm'
+alias mas='cp'
+alias vidd='mv'
+alias tlap='touch'
+alias kukk='cat'
+alias lapol='less'
+alias muti='more'
+alias fej='head'
+alias veg='tail'
+alias emi='file'
+alias emiki='stat'
+alias mekk='du'
+alias lp='df'
+
+# Paraméterezett / összetettebb aliasok
+csidir-fa() { mkdir -p "$@"; }
+huss-fa() { rm -r "$@"; }
+huss-all() { echo "FIGYELEM! Veszélyes törlés következik! Biztos vagy benne? (y/N)"; read -r ans; if [ "$ans" = "y" ] || [ "$ans" = "Y" ]; then rm -rf "$@"; fi; }
+mas-all() { cp -r "$@"; }
+veg-nap() { tail -f "$@"; }
+mekk-mp() { du -sh "$@"; }
+lp-p() { df -h "$@"; }
+
+# ============================================================
+# SZIMBOLIKUS LINKEK ÉS JOGOSULTSÁGOK
+# ============================================================
+alias adom='chmod'
+alias ftuvalt='chown'
+alias Fcsopval='chgrp'
+alias atulb='umask'
+alias tedd='sudo'
+alias te='su'
+
+ali-s() { ln -s "$@"; }
+
+# ============================================================
+# KERESÉS ÉS SZŰRÉS
+# ============================================================
+alias hol='find'
+alias csib='grep'
+alias dum='awk'
+alias ult='sed'
+alias rend='sort'
+alias nezsu='uniq'
+alias hso='wc'
+alias vag='cut'
+alias valt='tr'
+alias holp='locate'
+alias hogy='which'
+alias holvan='whereis'
+
+csib-r() { grep -r "$@"; }
+csib-m() { grep -i "$@"; }
+csib-n() { grep -v "$@"; }
+csib-s() { grep -n "$@"; }
+rend-12() { sort -n "$@"; }
+rend-21() { sort -r "$@"; }
+nezsu-h() { uniq -c "$@"; }
+hso-s() { wc -l "$@"; }
+
+# ============================================================
+# SZÖVEGSZERKESZTŐK
+# ============================================================
+alias deak='vim'
+alias dk='vi'
+alias legir='emacs'
+alias jonano='micro'
+
+# ============================================================
+# FOLYAMATOK ÉS RENDSZER
+# ============================================================
+alias mifut='ps'
+alias mifutct='ps aux'
+alias futall='top'
+alias futallm='htop'
+alias kuss='kill'
+alias kussmind='killall'
+alias mkuss='pkill'
+alias csitt='bg'
+alias ha='fg'
+alias micsitt='jobs'
+alias hagyd='nohup'
+alias font='nice'
+alias refont='renice'
+alias miota='uptime'
+alias gepnev='hostname'
+alias kivagyok='whoami'
+alias pn='id'
+alias kimi='w'
+alias utbe='last'
+alias datido='date'
+alias napt='cal'
+alias orabeall='timedatectl'
+alias kikapcs='shutdown'
+alias stoj='halt'
+
+kuss-m() { kill -9 "$@"; }
+miota-mr() { uname -a "$@"; }
+
+# ============================================================
+# HÁLÓZAT
+# ============================================================
+alias merre='traceroute'
+alias utvonal='tracepath'
+alias kianet='nslookup'
+alias ass='dig'
+alias miwan='ifconfig'
+alias hozz='curl'
+alias nethozz='wget'
+alias bizmas='scp'
+alias pmas='rsync'
+alias kopp='ssh'
+alias koocs-kell='ssh-keygen'
+alias koocs-mas='ssh-copy-id'
+alias boldi='nc'
+alias portscan='nmap'
+alias kiut='iptables'
+alias tfal='ufw'
+alias recnet='tcpdump'
+alias terkep='mtr'
+
+ping-cs() { ping -c 4 "$@"; }
+ip-m() { ip a "$@"; }
+ut() { ip r "$@"; }
+halad() { netstat "$@"; }
+haladm() { ss "$@"; }
+
+# ============================================================
+# CSOMAGKEZELŐK
+# ============================================================
+alias posta='apt'
+alias palesz='brew'
+alias spajz='snap'
+alias pcsk='pip'
+alias ncso='npm'
+alias rucs='gem'
+
+posta-friss() { sudo apt update && sudo apt upgrade -y; }
+posta-install() { sudo apt install "$@"; }
+posta-fujj() { sudo apt remove "$@"; }
+palesz-bebasz() { brew install "$@"; }
+palesz-friss() { brew update && brew upgrade; }
+ptel() { pip install "$@"; }
+
+# ============================================================
+# TÖMÖRÍTÉS ÉS ARCHIVÁLÁS
+# ============================================================
+alias zippeld='zip'
+alias zippki='unzip'
+alias gizi='gzip'
+alias giziki='gunzip'
+alias qezip='bzip2'
+alias bruzip='xz'
+
+betar-mapp() { tar -czvf "$1.tar.gz" "$1"; }
+kitar-mapp() { tar -xzvf "$1"; }
+kistar-lass() { tar -cjvf "$1.tar.bz2" "$1"; }
+
+# ============================================================
+# BIZTONSÁG ÉS TITKOSÍTÁS
+# ============================================================
+alias rejt='gpg'
+alias hogydug='openssl'
+alias dagi='sha256sum'
+alias haver='md5sum'
+alias para='fail2ban'
+alias netkuss='sudo ufw enable'
+
+# ============================================================
+# GIT — VERZIÓKEZELÉS
+# ============================================================
+alias komcsi='git add'
+alias komcsi56='git commit -m'
+alias repovon='git merge'
+alias repo-pill='git stash'
+
+uj-repo() { git init; }
+repo-mas() { git clone "$@"; }
+rep-hir() { git status; }
+repo-huss() { git push "$@"; }
+lerepo-egy() { git pull "$@"; }
+rep-aglist() { git branch "$@"; }
+repo-konf() { git checkout "$@"; }
+repo-mivot() { git log "$@"; }
+repo-hogyvolt() { git diff "$@"; }
+
+# ============================================================
+# TERMINAL KOMFORT
+# ============================================================
+alias elozmeny='history'
+alias milj='env'
+alias kft='printenv'
+alias rtfm='man'
+alias sos='help'
+alias kt='tldr'
+alias isis='tee'
+alias moiv='xargs'
+alias nini='watch'
+alias ideig='time'
+alias tartos='screen'
+alias protermux='tmux'
+
+# ============================================================
+# CSAK macOS
+# ============================================================
+if [ "$(uname)" = "Darwin" ]; then
+    alias nyiss='open'
+    alias kopi='pbcopy'
+    alias beilleszt='pbpaste'
+    alias mondd='say'
+    alias macbeall='defaults'
+    alias asc='osascript'
+    alias macver='sw_vers'
+    alias hardinfo='system_profiler'
+    alias lemez='diskutil'
+    alias dmgkezelo='hdiutil'
+    alias nesz='caffeinate'
+    alias indkezelo='launchctl'
+    alias halbeall='networksetup'
+    alias rendkonf='scutil'
+    alias wifi='airport'
+    alias macfriss='softwareupdate'
+    alias aram='pmset'
+    
+    nyiss-a() { open -a "$@"; }
+fi
